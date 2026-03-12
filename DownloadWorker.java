@@ -24,10 +24,13 @@ public class DownloadWorker implements Runnable {
     public void run() {
         Socket socket = null;
         try {
+            long startTime = System.currentTimeMillis();
+            System.out.println("Fragment STARTED:    offset=" + offset + " length=" + length + " at t=" + startTime + "ms");
             socket = connectToClient();
             requestFragment(socket);
             receiveFragment(socket);
-            System.out.println("Fragment downloaded: offset=" + offset + " length=" + length);
+            long endTime = System.currentTimeMillis();
+            System.out.println("Fragment DONE:       offset=" + offset + " length=" + length + " at t=" + endTime + "ms (took " + (endTime - startTime) + "ms)");
         } catch (Exception e) {
             System.out.println("Download failed at offset " + offset + ": " + e.getMessage());
             e.printStackTrace();
