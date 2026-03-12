@@ -6,7 +6,7 @@ public class DirectoryImpl extends UnicastRemoteObject implements DirectoryInter
     private Map<String, List<String>> fileLocations;
 
     public DirectoryImpl() throws RemoteException {
-        super();
+        super(1100);
         fileLocations = new HashMap<>();
     }
 
